@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABAS SPIDER 🕷️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<style>
+:root{--r:#e62429;--b:#1c3fd1;--bg:#07070f;--c:#12122a;--t:#f4f4ff;--g:#ffd84a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#e6242933,transparent 50%),radial-gradient(circle at 80% 90%,#1c3fd144,transparent 50%);animation:bg 8s ease-in-out infinite alternate;z-index:-1}
+@keyframes bg{to{filter:hue-rotate(25deg) brightness(1.3)}}
+.web{position:fixed;top:0;width:150px;opacity:.25;pointer-events:none;z-index:0}.web.l{left:0}.web.r{right:0;transform:scaleX(-1)}
+.sp{position:fixed;top:0;left:50%;z-index:0;pointer-events:none;text-align:center;animation:drop 6s ease-in-out infinite}
+.sp i{display:block;width:2px;height:60px;background:#fff8;margin:0 auto}.sp b{font-size:34px;font-weight:400}
+@keyframes drop{0%,100%{transform:translateY(-45px)}50%{transform:translateY(25px)}}
+#app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:14px}
+h1{text-align:center;font-size:34px;font-weight:900;margin:50px 0 6px;background:linear-gradient(90deg,var(--r),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+.card{background:var(--c);border:1px solid #ffffff22;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 0 24px #e6242922}
+label{display:block;font-size:14px;margin:8px 0 4px;color:#cdd}
+input,select{width:100%;padding:10px;border-radius:12px;border:1px solid #ffffff33;background:#0b0b1c;color:var(--t);font:inherit}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 16px;color:#fff;background:linear-gradient(135deg,var(--r),#a3131a);cursor:pointer;transition:.15s}
+button:active{transform:scale(.95)}button.bl{background:linear-gradient(135deg,var(--b),#10228a)}button.gy{background:#2a2a45}button:disabled{opacity:.3}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{padding:6px 10px;border-radius:20px;background:#1b1b38;border:1px solid #ffffff22;font-size:13px;cursor:pointer}.chip.on{background:var(--b);border-color:#fff}
+.pl{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.p{min-width:96px;text-align:center;background:var(--c);border:2px solid #ffffff22;border-radius:14px;padding:6px}.p.cur{border-color:var(--g);box-shadow:0 0 18px var(--g);animation:pu 1s infinite alternate}.p.dead{opacity:.3}
+@keyframes pu{to{transform:scale(1.06)}}
+.p .s{font-size:22px;font-weight:900;color:var(--g)}.x{color:var(--r);font-weight:900}.hp{color:#ff6b7a}
+.q{text-align:center;font-size:24px;font-weight:900;margin:10px 0}.lb{display:inline-block;background:#1c3fd1;border-radius:20px;padding:3px 12px;font-size:13px}
+.big{font-size:56px;font-weight:900;text-align:center;color:var(--g);line-height:1}.big.lo{color:var(--r);animation:pu .4s infinite alternate}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;margin:6px 0;border-radius:14px;background:#0d0d22;border:1px solid #ffffff22;min-height:46px}
+.row.on{background:linear-gradient(90deg,#1c3fd1,#e62429);animation:pop .5s}.row .n{color:#888;font-weight:900}.row.on .n{color:#fff}.row .v{font-weight:900;color:var(--g)}
+@keyframes pop{0%{transform:scale(.8) rotate(-2deg)}60%{transform:scale(1.06)}100%{transform:none}}
+.ctr{text-align:center}.bar{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.bar>*{flex:1}
+.pen{font-size:22px;color:var(--g);text-align:center;font-weight:900;padding:14px;border:2px dashed var(--r);border-radius:16px;margin:10px 0}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:9;animation:fl .5s forwards}@keyframes fl{from{opacity:.55}to{opacity:0}}
+#qr{display:flex;justify-content:center;background:#fff;padding:10px;border-radius:12px;width:fit-content;margin:8px auto}
+.jans{display:grid;grid-template-columns:1fr 1fr;gap:6px}.jans button{text-align:right;padding:10px;font-size:14px}.jans button.dn{background:#0f5a2c}
+</style>
+</head>
+<body>
+<svg class="web l" viewBox="0 0 150 150" fill="none" stroke="#fff" stroke-width="1"><path d="M0 0L150 150M0 0L100 150M0 0L150 80M0 0L40 150M0 0L150 20M0 0L0 150"/><path d="M25 0Q20 20 0 25M55 0Q45 45 0 55M90 0Q70 70 0 90M125 0Q95 95 0 125"/></svg>
+<svg class="web r" viewBox="0 0 150 150" fill="none" stroke="#fff" stroke-width="1"><path d="M0 0L150 150M0 0L100 150M0 0L150 80M0 0L40 150M0 0L150 20M0 0L0 150"/><path d="M25 0Q20 20 0 25M55 0Q45 45 0 55M90 0Q70 70 0 90M125 0Q95 95 0 125"/></svg>
+<div class="sp"><i></i><b>🕷️</b></div>
+<div id="app"></div>
+<script>
+const D=[
+["🌍 دول عربية","اذكر دولة عربية","السعودية|مصر|العراق|الإمارات|الأردن|الكويت|المغرب|لبنان|سوريا|قطر"],
+["🌍 عواصم","اذكر عاصمة عربية","بغداد|القاهرة|الرياض|عمّان|دمشق|بيروت|الكويت|أبوظبي|الدوحة|الرباط"],
+["🌍 أنهار وبحار","اذكر نهر أو بحر","دجلة|الفرات|النيل|الخليج|المتوسط|الأحمر|شط العرب|الأمازون|الأسود|قزوين"],
+["⚽ أندية","اذكر نادي أوروبي","ريال مدريد|برشلونة|مانشستر يونايتد|ليفربول|بايرن ميونخ|يوفنتوس|تشيلسي|ميلان|باريس سان جيرمان|أرسنال"],
+["⚽ لاعبين عالميين","اذكر لاعب عالمي","ميسي|رونالدو|نيمار|مبابي|صلاح|بنزيما|هالاند|رونالدينيو|زيدان|مارادونا"],
+["⚽ منتخبات","اذكر منتخب بكأس العالم","البرازيل|الأرجنتين|ألمانيا|فرنسا|إسبانيا|إنجلترا|إيطاليا|هولندا|البرتغال|المغرب"],
+["⚽ لاعبين عراقيين","اذكر لاعب عراقي","يونس محمود|أيمن حسين|حسين سعيد|نشأت أكرم|علي عدنان|همام طارق|أحمد راضي|جلال حسن|علاء عبد الزهرة|عماد محمد"],
+["🍛 أكلات عراقية","اذكر أكلة عراقية","دولمة|تشريب|برياني|مسكوف|كباب|باجة|قيمة|كبة|مرق|فسنجون"],
+["🍳 فطور","شي تاكله بالفطور","قيمر|كاهي|بيض|جبن|خبز|عسل|زيتون|لبن|مربى|تمر"],
+["🍬 حلويات","اذكر حلويات عراقية","كليجة|بقلاوة|زلابية|لقمة القاضي|حلقوم|بسيمة|مهلبية|دبس|حلاوة|كنافة"],
+["🍎 فواكه","اذكر نوع فاكهة","تفاح|موز|برتقال|رمان|عنب|بطيخ|مشمش|فراولة|تمر|خوخ"],
+["🥤 مشروبات","شي تشربه بالعراق","شاي|ماي|لبن|عصير|قهوة|بيبسي|شربت|زبيب|حليب|ليمون"],
+["🚗 ماركات سيارات","اذكر ماركة سيارة","تويوتا|هيونداي|كيا|نيسان|مرسيدس|بي إم دبليو|شيفروليه|فورد|لكزس|هوندا"],
+["📱 موبايلات","اذكر ماركة موبايل","آيفون|سامسونج|هواوي|شاومي|أوبو|نوكيا|ريدمي|ون بلس|فيفو|ريلمي"],
+["🕌 الصلاة","اذكر شي مرتبط بالصلاة","سجادة|وضوء|أذان|قبلة|مسجد|ركوع|سجود|تسبيح|دعاء|إمام"],
+["🕌 أسماء الصلوات","اذكر اسم صلاة","الفجر|الظهر|العصر|المغرب|العشاء|الجمعة|العيد|الجنازة|التراويح|الضحى"],
+["🎉 العيد","اذكر شي تسويه بالعيد","زيارة الأهل|كليجة|عيدية|ملابس جديدة|صلاة العيد|تهاني|مطاعم|سفر|ألعاب|حدائق"],
+["🧥 الشتاء","شي تلبسه بالشتاء","جاكيت|بلوفر|شال|قفازات|قبعة|جوارب|بالطو|جزمة|كوت|فروة"],
+["☀️ الصيف العراقي","اذكر شي مرتبط بالصيف العراقي","حر|مبردة|بطيخ|ماي بارد|مولدة|سباحة|شط|مروحة|ثلج|ايسكريم"],
+["🏠 البيت العراقي","اذكر شي تلقاه ببيت عراقي","تلفزيون|ثلاجة|سجادة|استكان|سماور|مبردة|مولدة|كنفة|بطانية|مروحة"],
+["🇮🇶 محافظات","اذكر محافظة عراقية","بغداد|البصرة|الموصل|أربيل|النجف|كربلاء|السليمانية|ديالى|ذي قار|كركوك"],
+["🇮🇶 مدن سياحية","اذكر مدينة سياحية بالعراق","كربلاء|النجف|سامراء|الكاظمية|أربيل|البصرة|بابل|الموصل|دهوك|السليمانية"],
+["🇮🇶 أسماء ولاد","اذكر اسم ولد عراقي","محمد|علي|حسين|أحمد|عباس|حيدر|مصطفى|كرار|زيد|عمر"],
+["🛒 السوق","اذكر شي تلقاه بالسوق الشعبي","خضار|فواكه|ملابس|لحم|سمج|بهارات|عطور|جزم|ذهب|خبز"],
+["💼 مهن","اذكر مهنة","دكتور|مهندس|معلم|سائق|شرطي|طيار|نجار|حداد|خباز|محامي"],
+["🐾 حيوانات","اذكر حيوان","أسد|قط|كلب|حصان|جمل|نمر|ذئب|فيل|بقرة|ثعلب"],
+["🎨 ألوان","اذكر لون","أحمر|أزرق|أخضر|أسود|أبيض|أصفر|بنفسجي|برتقالي|وردي|رمادي"],
+["📲 تطبيقات","اذكر تطبيق على الموبايل","واتساب|انستغرام|تيك توك|فيسبوك|تلكرام|سناب|يوتيوب|تويتر|ماسنجر|لينكدن"],
+["🏫 المدرسة","اذكر شي تلقاه بالمدرسة","سبورة|معلم|طالب|كتاب|دفتر|قلم|مدير|حقيبة|امتحان|فرصة"],
+["🌤️ السماء","اذكر شي تشوفه بالسماء","غيمة|شمس|قمر|نجمة|طيارة|برق|رعد|قوس قزح|طير|مطر"],
+["🔤 حرف الكاف","اذكر أكلة تبدي بحرف الكاف","كباب|كبة|كفتة|كيك|كنافة|كليجة|كرفس|كاهي|كشري|كاري"],
+["🔤 حرف الباء","اذكر مدينة تبدي بحرف الباء","بغداد|بيروت|بابل|بعقوبة|باريس|برلين|بلد|برشلونة|بنغازي|بومباي"]
+];
+const PEN=["غنّي أغنية قدام الكل 🎤","سوي 10 تمارين ضغط 💪","احجي بلهجة غريبة 3 دقائق","قلّد صوت حيوان 🐔","ارقص دقيقة كاملة 💃","اشرب كاس ماي بدون ما تتنفس","حجي مدح بنفسك 30 ثانية","سوي ستاند أب كوميدي دقيقة","سوي شاي للكل ☕","اتصل بأي واحد وغني له عيد ميلاد 🎂"];
+const $=s=>document.querySelector(s),E=t=>{const d=document.createElement('div');d.textContent=t;return d.innerHTML};
+let S={ph:'lobby'},R=null,code='',mode='',cfg={mute:0,ok:0,bad:0},AC,sel=new Set(D.map((_,i)=>i));
+const OK=[[660,880],[784,1047],[523,659,784]],BAD=[[220,150],[160,110],[300,200]];
+function snd(a,type,f){if(cfg.mute&&!f)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();a.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.11;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.11)})}catch(e){}}
+cfg.cu={};
+function cu(k,i){const f=i.files[0];if(!f)return;if(cfg.cu[k])URL.revokeObjectURL(cfg.cu[k]);cfg.cu[k]=URL.createObjectURL(f);pv(k)}
+function plc(k,f){if(cfg.mute&&!f)return;try{const a=new Audio(cfg.cu[k]);a.play().catch(()=>{});setTimeout(()=>a.pause(),2000)}catch(e){}}
+function pv(k){const i=+$(k==='ok'?'#so':'#sb').value;if(cfg.cu[k])plc(k,1);else if(k==='ok')snd(OK[i],0,1);else snd(BAD[i],'sawtooth',1)}
+const sOK=()=>cfg.cu.ok?plc('ok'):snd(OK[cfg.ok]),sBAD=()=>cfg.cu.bad?plc('bad'):snd(BAD[cfg.bad],'sawtooth'),sTK=()=>snd([900]);
+function flash(c){const d=document.createElement('div');d.className='flash';d.style.background=c;document.body.appendChild(d);setTimeout(()=>d.remove(),500)}
+const pts=i=>10+5*i,cur=()=>S.pl&&S.pl[S.cur],Q=()=>D[S.q[S.qi]],A=()=>Q()[2].split('|');
+function lives(p){return '<span class="x">'+'✖'.repeat(p.x)+'</span><span class="hp">'+'♥'.repeat(3-p.x)+'</span>'}
+/* ---------- connection (PeerJS, works on GitHub Pages) ---------- */
+let PR,CONS=[];
+function conn(isJ){
+ try{
+  if(isJ){PR=new Peer();note('جاري الاتصال…');
+   PR.on('open',()=>{const c=PR.connect('abasspider-'+code,{reliable:true});
+    c.on('open',()=>{R={emit:(t,d)=>c.send({t,d})};R.emit('cmd',{t:'hello'});note('')});
+    c.on('data',m=>{if(m.t==='st'){S=m.d;render()}});c.on('close',()=>note('انقطع الاتصال — ارجع ادخل الكود'))});
+   PR.on('error',e=>note('خطأ اتصال: '+e.type+' (تأكد من الكود وانترنت الجهازين)'))}
+  else{PR=new Peer('abasspider-'+code);
+   PR.on('connection',c=>{CONS.push(c);c.on('open',()=>c.send({t:'st',d:S}));c.on('data',m=>{if(m.t==='cmd')ap(m.d)});c.on('close',()=>{CONS=CONS.filter(x=>x!==c)})});
+   PR.on('error',e=>note('خطأ اتصال: '+e.type))}
+ }catch(e){note('خطأ بالاتصال: '+(e.message||e))}}
+function note(t){const n=$('#nt');if(n)n.textContent=t}
+const push=()=>CONS.forEach(c=>c.open&&c.send({t:'st',d:S}));
+const C=c=>R&&R.emit('cmd',c);
+/* ---------- game logic (display = authority) ---------- */
+function nextAlive(){const n=S.pl.length;for(let i=1;i<=n;i++){const c=(S.cur+i)%n;if(S.pl[c].x<3){S.cur=c;return true}}return false}
+function turnEnd(){S.t=S.time;if(S.rv.every(Boolean)||!nextAlive()||S.pl.every(p=>p.x>=3)){S.ph='qend';S.run=false}}
+function ap(c){
+ if(mode!=='d')return;
+ if(c.t==='hello'){push();return}
+ if(S.ph==='play'){
+  if(c.t==='run')S.run=!S.run;
+  else if(c.t==='ans'&&!S.rv[c.i]){S.rv[c.i]=1;cur().s+=pts(c.i);sOK();flash('#18c46444');turnEnd()}
+  else if(c.t==='x'){cur().x++;sBAD();flash('#e6242988');turnEnd()}
+  else if(c.t==='skip'){turnEnd2()}
+  else if(c.t==='end'){S.ph='qend';S.run=false}
+ }
+ if(c.t==='nq'&&(S.ph==='qend'||S.ph==='play'))nq();
+ render();push();
+}
+function turnEnd2(){S.t=S.time;nextAlive()}
+function nq(){
+ if(S.qi+1>=S.q.length){S.ph='end';const m=Math.min(...S.pl.map(p=>p.s));S.lose=S.pl.filter(p=>p.s===m).map(p=>p.n);S.pt=PEN[Math.random()*PEN.length|0];snd([523,659,784,1047]);return}
+ S.qi++;S.rv=Array(10).fill(0);S.pl.forEach(p=>p.x=0);S.t=S.time;S.run=false;S.ph='play';S.cur=S.qi%S.pl.length}
+setInterval(()=>{if(mode==='d'&&S.ph==='play'&&S.run){S.t--;if(S.t<=5&&S.t>0)sTK();if(S.t<=0){S.run=false;ap({t:'x'});return}render();push()}},1000);
+/* ---------- screens ---------- */
+function home(){
+ $('#app').innerHTML=`<h1>ABAS SPIDER 🕷️</h1><div class="ctr" style="color:#bbc">لعبة فيود عراقية — جهازين: شاشة اللعب + الحكم</div>
+ <div class="card"><button style="width:100%;font-size:20px" onclick="setup()">🖥️ شاشة اللعب</button></div>
+ <div class="card"><label>أو ادخل كحكم — اكتب كود اللعبة</label><input id="jc" inputmode="numeric" maxlength="4" placeholder="1234"><div class="bar"><button class="bl" onclick="judge($('#jc').value.trim())">⚖️ دخول الحكم</button></div></div><div id="nt" class="ctr" style="color:var(--g)"></div>`}
+function setup(){
+ mode='d';code=String(1000+Math.random()*9000|0);conn(false);
+ const url=location.href.split('#')[0]+'#j-'+code;
+ $('#app').innerHTML=`<h1>ABAS SPIDER 🕷️</h1>
+ <div class="card ctr"><b>باركود الحكم</b> — كود: <span style="color:var(--g);font-size:22px;font-weight:900">${code}</span><div id="qr"></div><div id="nt" style="color:var(--g)"></div></div>
+ <div class="card"><div class="g2"><div><label>عدد الأسئلة (1-${D.length})</label><input id="nq" type="number" value="7" min="1" max="${D.length}"></div><div><label>وقت كل دور (ثانية)</label><input id="tm" type="number" value="30" min="5" max="120"></div>
+ <div><label>صوت الإجابة الصحيحة</label><div style="display:flex;gap:6px"><select id="so"><option value="0">دنغ سريع</option><option value="1">نغمة عالية</option><option value="2">أرپيجيو</option></select><button class="bl" style="padding:8px 14px" onclick="pv('ok')">▶</button></div><input type="file" accept="audio/*" onchange="cu('ok',this)" style="margin-top:6px;font-size:12px"><small style="color:#889">أو ارفع صوت من الملفات/المكتبة (أقصى مدة ثانيتين)</small></div>
+ <div><label>صوت الخطأ</label><div style="display:flex;gap:6px"><select id="sb"><option value="0">بزر</option><option value="1">منخفض</option><option value="2">حاد</option></select><button class="bl" style="padding:8px 14px" onclick="pv('bad')">▶</button></div><input type="file" accept="audio/*" onchange="cu('bad',this)" style="margin-top:6px;font-size:12px"><small style="color:#889">أو ارفع صوت من الملفات/المكتبة (أقصى مدة ثانيتين)</small></div>
+ <div><label>الأصوات</label><select id="mu"><option value="0">شغالة 🔊</option><option value="1">مطفية 🔇</option></select></div>
+ <div><label>عقوبة الخسران</label><select id="pe"><option value="1">شغالة</option><option value="0">طافية</option></select></div></div></div>
+ <div class="card"><b>اللاعبون (حتى 20) — اكتب الاسم بخانته</b><div class="g3" style="margin-top:8px">${Array.from({length:20},(_,i)=>`<input class="pn" placeholder="لاعب ${i+1}">`).join('')}</div></div>
+ <div class="card"><b>التصنيفات (${D.length})</b> <button class="gy" style="padding:4px 10px" onclick="tg()">الكل/لا شي</button><div class="chips" id="ch" style="margin-top:8px">${D.map((d,i)=>`<span class="chip on" data-i="${i}" onclick="this.classList.toggle('on')">${d[0]}</span>`).join('')}</div></div>
+ <button style="width:100%;font-size:22px" onclick="start()">🕸️ ابدأ اللعبة</button>`;
+ try{new QRCode($('#qr'),{text:url,width:150,height:150})}catch(e){$('#qr').textContent=url}
+}
+function tg(){const c=[...document.querySelectorAll('.chip')],all=c.every(x=>x.classList.contains('on'));c.forEach(x=>x.classList.toggle('on',!all))}
+function start(){
+ const names=[...document.querySelectorAll('.pn')].map(i=>i.value.trim()).filter(Boolean);
+ const ids=[...document.querySelectorAll('.chip.on')].map(x=>+x.dataset.i);
+ if(!names.length){note('اكتب اسم لاعب واحد على الأقل');return}
+ if(!ids.length){note('اختار تصنيف واحد على الأقل');return}
+ ids.sort(()=>Math.random()-.5);
+ const n=Math.max(1,Math.min(+$('#nq').value||7,ids.length)),time=Math.max(5,+$('#tm').value||30);
+ cfg.ok=+$('#so').value;cfg.bad=+$('#sb').value;cfg.mute=+$('#mu').value;
+ S={ph:'play',q:ids.slice(0,n),qi:0,time,t:time,run:false,pen:+$('#pe').value,rv:Array(10).fill(0),cur:0,pl:names.map(n=>({n,s:0,x:0}))};
+ sOK();render();push()}
+function judge(c){if(!/^\d{4}$/.test(c)){note('الكود 4 أرقام');return}mode='j';code=c;conn(true);render()}
+function plist(){return `<div class="pl">${S.pl.map((p,i)=>`<div class="p ${i===S.cur&&S.ph==='play'?'cur':''} ${p.x>=3?'dead':''}"><div>${E(p.n)}</div><div class="s">${p.s}</div><div>${lives(p)}</div></div>`).join('')}</div>`}
+function render(){
+ if(mode==='')return;
+ if(S.ph==='lobby'){if(mode==='j')$('#app').innerHTML='<h1>ABAS SPIDER 🕷️</h1><div class="card ctr">⚖️ الحكم متصل — بانتظار بدء اللعبة…<div id="nt" style="color:var(--g)"></div></div>';return}
+ const end=S.ph==='end';
+ if(end){
+  const r=[...S.pl].sort((a,b)=>b.s-a.s);
+  $('#app').innerHTML=`<h1>🏆 النتيجة النهائية</h1><div class="card">${r.map((p,i)=>`<div class="row ${i===0?'on':''}"><span>${['🥇','🥈','🥉'][i]||i+1+'.'} ${E(p.n)}</span><span class="v">${p.s}</span></div>`).join('')}</div>${S.pen?`<div class="pen">😈 عقوبة ${S.lose.map(E).join(' و ')}:<br>${S.pt}</div>`:''}${mode==='d'?'<button style="width:100%" onclick="location.reload()">لعبة جديدة</button>':''}`;return}
+ const a=A(),c=cur(),low=S.t<=5&&S.run;
+ let h=`<h1 style="font-size:22px;margin:44px 0 4px">ABAS SPIDER 🕷️</h1>${plist()}<div class="ctr"><span class="lb">${Q()[0]}</span> <span class="lb">سؤال ${S.qi+1} من ${S.q.length}</span></div>`;
+ if(mode==='d'){
+  h+=`<div class="q">${Q()[1]}</div><div class="ctr" style="font-size:18px">الدور: <b style="color:var(--g)">${E(c.n)}</b></div><div class="big ${low?'lo':''}">${S.t}</div>`
+  +a.map((x,i)=>`<div class="row ${S.rv[i]||S.ph==='qend'?'on':''}"><span><span class="n">${i+1}</span> ${S.rv[i]||S.ph==='qend'?E(x):'؟'}</span><span class="v">${pts(i)}</span></div>`).join('')
+  +`<div class="ctr" id="nt" style="color:#889;font-size:12px">كود الحكم ${code} ${S.run?'⏱ يشتغل':'⏸ موقوف'}</div>`;
+ }else{
+  h+=`<div class="q" style="font-size:18px">${Q()[1]}</div><div class="card ctr">الدور: <b style="color:var(--g)">${E(c.n)}</b> ${lives(c)}<div class="big ${low?'lo':''}">${S.t}</div></div>
+  <div class="bar"><button class="bl" onclick="C({t:'run'})">${S.run?'⏸ إيقاف':'▶ تشغيل'}</button><button onclick="C({t:'x'})">✖ خطأ</button><button class="gy" onclick="C({t:'skip'})">⏭ تخطي</button></div>
+  <div class="jans">${a.map((x,i)=>`<button class="${S.rv[i]?'dn':'bl'}" ${S.rv[i]||S.ph==='qend'?'disabled':''} onclick="C({t:'ans',i:${i}})">${i+1}. ${E(x)} (${pts(i)})</button>`).join('')}</div>
+  <div class="bar"><button class="gy" onclick="C({t:'end'})">إنهاء السؤال</button><button onclick="C({t:'nq'})">${S.qi+1>=S.q.length?'🏁 النتيجة':'السؤال التالي ⏭'}</button></div>`;
+ }
+ if(S.ph==='qend'&&mode==='d')h+=`<div class="ctr" style="color:var(--g)">انتهى السؤال — الحكم يضغط التالي</div>`;
+ $('#app').innerHTML=h}
+/* boot */
+(function(){const m=location.hash.match(/^#j-(\d{4})$/);if(m)judge(m[1]);else home()})();
+</script>
+</body>
+</html>
